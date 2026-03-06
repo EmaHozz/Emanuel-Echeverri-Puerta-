@@ -16,21 +16,23 @@ public class SupermercadoAra {
 
         for (int i = 0; i < n; i++) {
 
+            Producto p = new Producto();
+
             System.out.println("\nProducto " + (i + 1));
 
             System.out.print("Nombre: ");
-            String nombre = sc.nextLine();
+            p.setNombre(sc.nextLine());
 
             System.out.print("Precio: ");
-            double precio = sc.nextDouble();
+            p.setPrecio(sc.nextDouble());
 
             System.out.print("¿Está en oferta? (true/false): ");
-            boolean oferta = sc.nextBoolean();
+            p.setOferta(sc.nextBoolean());
             sc.nextLine();
 
-            productos[i] = new Producto(nombre, precio, oferta);
+            productos[i] = p;
 
-            if (productos[i].oferta) {
+            if (p.isOferta()) {
                 contadorOfertas++;
             }
         }
